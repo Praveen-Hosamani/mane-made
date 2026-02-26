@@ -1,0 +1,51 @@
+/* Basic styling for landing page, responsive for mobile and desktop */
+.landing-container {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  height: 100vh;
+  background: url('../assets/food-bg.jpg') center/cover no-repeat;
+}
+
+.hero {
+  background: rgba(255, 255, 255, 0.85);
+  padding: 2rem;
+  text-align: center;
+  border-radius: 8px;
+  max-width: 90%;
+}
+
+.hero h1 {
+  margin-bottom: 0.5rem;
+}
+
+.hero p {
+  margin-bottom: 1.5rem;
+}
+
+.actions .btn {
+  margin: 0 0.5rem;
+  padding: 0.75rem 1.5rem;
+  text-decoration: none;
+  background-color: #ff6b6b;
+  color: white;
+  border-radius: 4px;
+  font-weight: bold;
+}
+
+.actions .btn.outline {
+  background: none;
+  border: 2px solid #ff6b6b;
+  color: #ff6b6b;
+}
+
+@media (max-width: 600px) {
+  .hero {
+    padding: 1rem;
+  }
+  .actions .btn {
+    display: block;
+    margin: 0.5rem auto;
+    width: 80%;
+  }
+}

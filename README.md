@@ -1,3 +1,38 @@
+### Deployment
+
+This section has moved here: [https://facebook.github.io/create-react-app/docs/deployment](https://facebook.github.io/create-react-app/docs/deployment)
+
+You can learn more in the [Create React App documentation](https://facebook.github.io/create-react-app/docs/getting-started).
+
+The curated feature set is suitable for small and middle deployments, and you shouldn't feel obligated to use this feature. However we understand that this tool wouldn't be useful if you couldn't customize it when you are ready for it.
+
+## ManeMade Project Details
+
+This repository contains a simple food delivery frontend built with React. It includes:
+
+1. **Landing page** with responsive desktop/mobile layout.
+2. **Registration page** that asks only for a mobile number and uses Firebase OTP authentication. After successful verification the user is routed to a profile form.
+3. **Login page** that also authenticates via phone OTP.
+4. **Profile page** where the user can enter name and address.
+
+### Setup
+
+1. Install dependencies:
+	```bash
+	npm install react-router-dom firebase
+	```
+2. Create a Firebase project and enable Phone Authentication. Copy the configuration values into `src/firebase.js`.
+3. Start the development server:
+	```bash
+	npm start
+	```
+
+You can then navigate to `http://localhost:3000` to see the landing page.
+
+### Notes
+
+- Remember to add an `assets/food-bg.jpg` image or update the CSS background.
+- This app uses Firebase's `signInWithPhoneNumber` with an invisible reCAPTCHA. In production you should secure the recaptcha container and handle errors gracefully.
 # Getting Started with Create React App
 
 This project was bootstrapped with [Create React App](https://github.com/facebook/create-react-app).
