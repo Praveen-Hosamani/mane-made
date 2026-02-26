@@ -1,10 +1,10 @@
 import React, { useState } from 'react';
 import { useNavigate } from 'react-router-dom';
-import { auth, createRecaptcha } from '../firebase';
+import { auth, createRecaptcha } from '../../services/firebase';
 import { signInWithPhoneNumber } from 'firebase/auth';
-import './Registration.css';
+import './Login.css';
 
-const Registration = () => {
+const Login = () => {
   const [phone, setPhone] = useState('');
   const [otp, setOtp] = useState('');
   const [confirmationResult, setConfirmationResult] = useState(null);
@@ -12,7 +12,7 @@ const Registration = () => {
 
   const sendOtp = (e) => {
     e.preventDefault();
-    const recaptcha = createRecaptcha('recaptcha-container');
+    const recaptcha = createRecaptcha('recaptcha-container-login');
     signInWithPhoneNumber(auth, phone, recaptcha)
       .then((result) => {
         setConfirmationResult(result);
@@ -30,7 +30,7 @@ const Registration = () => {
       confirmationResult
         .confirm(otp)
         .then((res) => {
-          // registration successful
+          // login successful
           navigate('/profile');
         })
         .catch((err) => {
@@ -41,8 +41,8 @@ const Registration = () => {
   };
 
   return (
-    <div className="register-container">
-      <h2>Register</h2>
+    <div className="login-container">
+      <h2>Login</h2>
       {!confirmationResult && (
         <form onSubmit={sendOtp} className="form">
           <label>
@@ -72,9 +72,9 @@ const Registration = () => {
           <button type="submit">Verify OTP</button>
         </form>
       )}
-      <div id="recaptcha-container"></div>
+      <div id="recaptcha-container-login"></div>
     </div>
   );
 };
 
-export default Registration;
+export default Login;

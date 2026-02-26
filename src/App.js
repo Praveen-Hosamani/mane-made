@@ -2,10 +2,10 @@ import React from 'react';
 import { BrowserRouter as Router, Routes, Route } from 'react-router-dom';
 import './App.css';
 
-import LandingPage from './components/LandingPage';
-import Registration from './components/Registration';
-import Login from './components/Login';
-import Profile from './components/Profile';
+import LandingPage from './pages/Landing/LandingPage';
+import Registration from './pages/Auth/Registration';
+import Login from './pages/Auth/Login';
+import Profile from './pages/Profile/Profile';
 
 function App() {
   return (
